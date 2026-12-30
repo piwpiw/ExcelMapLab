@@ -8,6 +8,7 @@ ZIP 내부에서 직접 실행하면 필요한 파일을 찾지 못할 수 있�
 |이미 만들어진 예시 확인|`Source\samples`|두 .xlsx의 Map과 검사 요약 시트를 확인하세요.|
 |VS2017에서 빌드|`Source\ExcelMapLab.sln`|VS2017 15.9, .NET Framework 4.8 Developer Pack이 필요합니다.|
 |오프라인 자동 검사|`Source`|명령 프롬프트에서 Build.cmd → Test.cmd 순서로 실행합니다.|
+|1번 COM 시험|Integration/1-COM|Excel 설치와 활성화가 필요합니다. 라이선스 오류로 저장 미확인입니다.|
 |2번 도입|`Integration\2-ClosedXML`|INTEGRATION.md와 ExistingHost.cs를 확인하세요. 공통 포함 DLL 13개입니다.|
 |3번 도입|`Integration\3-OpenXML`|같은 방법으로 시험합니다. 공통 포함 DLL 3개입니다.|
 |적용과 복구|`Source\docs`|START.md, TESTS.md, FIELD-CHECK.csv를 확인하세요.|

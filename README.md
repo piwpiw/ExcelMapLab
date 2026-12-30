@@ -2,13 +2,19 @@
 
 VS2017 C#에서 다이아몬드 형태의 검사 맵을 한 줄에 3개씩 그리고 .xlsx로 저장하는 공개 예제입니다. 같은 합성 데이터를 세 방식으로 출력합니다. 각 파일을 임시 경로에 쓰고 값·좌표·서식·병합을 다시 읽어 대조한 후에만 최종 이름을 붙입니다. 기존 파일은 덮어쓰지 않습니다.
 
-[소스 ZIP](https://github.com/piwpiw/ExcelMapLab/archive/refs/heads/main.zip) · [전체 실행 키트](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.0.0-rc.1/ExcelMapLab-Full.zip) · [2번 통합용](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.0.0-rc.1/ExcelMapLab-2-ClosedXML.zip) · [3번 통합용](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.0.0-rc.1/ExcelMapLab-3-OpenXML.zip) · [SHA256](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.0.0-rc.1/SHA256SUMS.txt)
+[소스 ZIP](https://github.com/piwpiw/ExcelMapLab/archive/refs/heads/main.zip) · [전체 실행 키트](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.0.0-rc.2/ExcelMapLab-Full.zip) · [1번 COM 시험용](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.0.0-rc.2/ExcelMapLab-1-COM.zip) · [2번 통합용](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.0.0-rc.2/ExcelMapLab-2-ClosedXML.zip) · [3번 통합용](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.0.0-rc.2/ExcelMapLab-3-OpenXML.zip) · [SHA256](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.0.0-rc.2/SHA256SUMS.txt)
+
+[폐쇄망 반입 안내](docs/OFFLINE.txt) · [DLL·EXE·XLSX 제외 소스](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.0.0-rc.2/ExcelMapLab-SourceOnly.zip) · [방식별 외부 DLL과 SHA256](docs/Dependencies.csv)
+
+**2번 연동 주의** 외부 DLL 12개를 복사해도 호스트 EXE.config의 버전 연결이 빠지면 0x80131040이 발생할 수 있습니다. [설정과 진단 방법](docs/INTEGRATION.md)을 확인하세요. 3번은 이 예제의 독립 실행 시험에서 설정 파일 없이 통과했습니다.
 
 ## 처음 실행하기
 
 - **실행만 할 때** Windows + .NET Framework 4.8 이상에서 전체 키트를 풀고 `Run\Run.cmd`를 실행합니다. 방식 **3** → 수량 **3**을 누르면 맵 6개가 두 줄에 저장됩니다. 기본 결과와 로그는 `%LOCALAPPDATA%\MapLab`에 있습니다.
-- **개발할 때** 소스 ZIP을 쓰기 가능한 짧은 경로에 전부 풀거나 전체 키트의 Source 폴더를 엽니다. VS2017 15.9, .NET 데스크톱 개발 도구와 [.NET Framework 4.8 Developer Pack](https://learn.microsoft.com/en-us/dotnet/framework/install/guide-for-developers)이 필요합니다. 외부 DLL 12개를 lib에 동봉해 NuGet 다운로드 없이 빌드합니다.
-- **기존 프로그램에 연결할 때** [DLL 복사와 호출 예제](docs/INTEGRATION.md)를 먼저 확인합니다. 두 통합용 ZIP은 별도 호스트 예제와 해당 엔진의 DLL을 담았습니다. 솔루션 전체는 소스 ZIP에 있습니다.
+- **개발할 때** 소스 ZIP을 쓰기 가능한 짧은 경로에 전부 풀거나 전체 키트의 Source 폴더를 엽니다. VS2017 15.9, .NET 데스크톱 개발 도구와 [.NET Framework 4.8 Developer Pack](https://learn.microsoft.com/en-us/dotnet/framework/install/guide-for-developers)이 필요합니다. 일반 소스 ZIP은 외부 DLL 12개를 lib에 동봉해 NuGet 다운로드 없이 빌드합니다.
+- **기존 프로그램에 연결할 때** [DLL 복사와 호출 예제](docs/INTEGRATION.md)를 먼저 확인합니다. 세 통합용 ZIP은 별도 호스트 예제와 해당 엔진의 DLL을 담았습니다. 솔루션 전체는 소스 ZIP에 있습니다.
+
+**SourceOnly** 압축에는 DLL과 샘플 파일이 없습니다. 내부에서 승인된 원본 패키지 12개를 준비한 뒤 [오프라인 복원 절차](docs/OFFLINE.txt)를 따르세요.
 
 ### VS2017과 명령 프롬프트
 

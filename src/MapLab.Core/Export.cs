@@ -23,6 +23,7 @@ namespace MapLab
                 throw new NotSupportedException(".NET Framework 4.8 이상 필요");
             if (engine == Engine.ExcelCom)
                 return;
+            Assembly closedXml = null;
             foreach (var pair in Kit.Sha256)
             {
                 if (engine == Engine.OpenXml && !pair.Key.StartsWith("DocumentFormat."))
@@ -43,9 +44,38 @@ namespace MapLab
                             throw new FileLoadException("다른 DLL 로드 " + actual.Location);
                     log("동일 파일 로드 " + actual.Location);
                 }
+                if (pair.Key == "ClosedXML.dll")
+                    closedXml = actual;
                 log("DLL OK " + pair.Key + " " + actual.GetName().Version);
             }
+            if (closedXml != null)
+                CheckBinding(closedXml, log);
         }
+
+        // DLL이 모두 있어도 EXE의 버전 연결 설정이 없으면 ClosedXML이 다른 버전을 요청할 수 있다.
+        static void CheckBinding(Assembly closedXml, Action<string> log)
+        {
+            foreach (var reference in closedXml.GetReferencedAssemblies())
+            {
+                if (!reference.Name.StartsWith("DocumentFormat.OpenXml", StringComparison.Ordinal))
+                    continue;
+                try
+                {
+                    var resolved = Assembly.Load(reference);
+                    var expected = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, reference.Name + ".dll");
+                    if (resolved.FullName != AssemblyName.GetAssemblyName(expected).FullName)
+                        throw new FileLoadException("다른 버전 로드 " + resolved.FullName);
+                    log("BINDING OK " + reference.Name + " " + reference.Version + " -> " + resolved.GetName().Version);
+                }
+                catch (Exception ex) when (ex is FileLoadException || ex is FileNotFoundException)
+                {
+                    log("BINDING_FAIL 요청 " + reference.FullName + " / 0x" + ex.HResult.ToString("X8")
+                        + " / EXE.config bindingRedirect 확인 " + AppDomain.CurrentDomain.SetupInformation.ConfigurationFile);
+                    throw;
+                }
+            }
+        }
+
         /// <summary>임시 파일을 재검증한 후 최종 경로에 저장한다. 기존 파일은 변경하지 않는다.</summary>
         public static void SaveChecked(MapBook book, Engine engine, string path, Action<string> log)
         {

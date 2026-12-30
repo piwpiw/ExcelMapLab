@@ -11,6 +11,7 @@ def run(ok,tag,*args):
     if (p.returncode==0)!=ok or ('PASS' if ok else 'FAIL') not in output:raise RuntimeError(tag+output)
     count+=1
     print('PASS',tag)
+    return output
 with tempfile.TemporaryDirectory() as d:
     app=Path(d)
     for name in ['MapLab.exe','MapLab.exe.config','MapLab.Core.dll']:
@@ -49,6 +50,17 @@ with tempfile.TemporaryDirectory() as d:
                         data=data.replace(search,repl)
                     z.writestr(name,data)
             run(False,label,'verify',3,bad)
+    # 별도 호스트에 설정 파일을 옮기지 않은 상황과 복구를 모두 검사한다.
+    for dll in src.glob('*.dll'):
+        shutil.copy2(dll, app)
+    config=app/'MapLab.exe.config'
+    config.rename(app/'config.backup')
+    run(True,'OpenXML without config',3,3,app/'noconfig')
+    report=run(False,'ClosedXML without redirects',2,3,app/'noconfig')
+    if 'BINDING_FAIL' not in report or (app/'noconfig'/'2-ClosedXml-3.xlsx').exists():
+        raise RuntimeError(report)
+    (app/'config.backup').rename(config)
+    run(True,'ClosedXML restored redirects',2,3,app/'noconfig')
     with (app/'DocumentFormat.OpenXml.dll').open('ab') as f:f.write(b'tamper')
     run(False,'tampered DLL',3,3,app/'fail')
 print(count,'checks passed')

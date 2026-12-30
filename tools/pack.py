@@ -62,17 +62,26 @@ kit['README.md'] = Path('docs/KIT.md')
 kit.update({'Run/' + k: p for k, p in common.items()})
 for filename in ['Run.cmd', 'MapLab.exe', 'MapLab.exe.config', 'MapLab.Core.dll', *libs]:
     kit['Run/' + filename] = console / filename
-checks = []
-for mode, label in [(2, 'ClosedXML'), (3, 'OpenXML')]:
-    selected = [n for n in libs if mode == 2 or n.startswith('DocumentFormat.')]
+source = {p.as_posix(): p for p in files if p.parts[0] not in ('lib', 'samples')}
+if any(p.suffix.lower() in {'.exe','.dll','.xlsx','.zip','.nupkg','.pdb'} for p in source.values()):
+    raise ValueError('unexpected binary in source-only distribution')
+checks = [archive('SourceOnly', source)]
+guide = Path('docs/OFFLINE.txt')
+(out / 'OFFLINE.txt').write_bytes(guide.read_bytes())
+checks.append(digest(guide.read_bytes()) + '  OFFLINE.txt')
+for mode, label in [(1, 'COM'), (2, 'ClosedXML'), (3, 'OpenXML')]:
+    selected = [n for n in libs if mode == 2 or (mode == 3 and n.startswith('DocumentFormat.'))]
     parts = dict(common)
     parts['INTEGRATION.md'] = Path('docs/INTEGRATION.md')
+    parts['Dependencies.csv'] = Path('docs/Dependencies.csv')
     parts['ExistingHost.cs'] = Path('examples/ExistingHost/ExistingHost.cs')
-    for filename in ['ExistingHost.exe', 'ExistingHost.exe.config', 'MapLab.Core.dll', *selected]:
+    config = ['ExistingHost.exe.config'] if mode == 2 else []
+    for filename in ['ExistingHost.exe', 'MapLab.Core.dll', *config, *selected]:
         parts[filename] = host / filename
     name = str(mode) + '-' + label
     checks.append(archive(name, parts))
-    smoke(mode, out / ('ExcelMapLab-' + name + '.zip'))
+    if mode != 1:  # COM은 설치 및 활성화가 확인된 대화형 PC에서만 별도로 시험한다.
+        smoke(mode, out / ('ExcelMapLab-' + name + '.zip'))
     kit.update({'Integration/' + name + '/' + k: p for k, p in parts.items()})
 checks.append(archive('Full', kit))
 (out / 'SHA256SUMS.txt').write_text('\n'.join(checks) + '\n', encoding='ascii')

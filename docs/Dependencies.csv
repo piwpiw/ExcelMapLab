@@ -1,0 +1,13 @@
+﻿1_COM,2_ClosedXML,3_OpenXML,DLL,AssemblyVersion,NuGetPackage,PackageVersion,Source,DLL_SHA256
+-,Yes,-,ClosedXML.dll,0.105.0.0,closedxml,0.105.0,https://www.nuget.org/packages/ClosedXML/0.105.0,39D0D66067C39772CE4B308559B62B337CF113090B21E6C268BBC33C6BB50F80
+-,Yes,Yes,DocumentFormat.OpenXml.dll,3.3.0.0,documentformat.openxml,3.3.0,https://www.nuget.org/packages/DocumentFormat.OpenXml/3.3.0,29816A4FCA1EE01DEEFBCFC777FB57B7161BECA1A6CF21EE9AD0F3395EBCEA30
+-,Yes,-,System.Runtime.CompilerServices.Unsafe.dll,4.0.6.0,system.runtime.compilerservices.unsafe,4.7.0,https://www.nuget.org/packages/System.Runtime.CompilerServices.Unsafe/4.7.0,92D535DD1653250DA662C3A5B92943C8030651176C81A509CD74E2B4BEC26CFF
+-,Yes,-,ClosedXML.Parser.dll,1.0.0.0,closedxml.parser,2.0.0,https://www.nuget.org/packages/ClosedXML.Parser/2.0.0,A7276A119C09A7200ADE269FFD4A4637A82C41C34A56B02D715BE84235F5EF41
+-,Yes,Yes,DocumentFormat.OpenXml.Framework.dll,3.3.0.0,documentformat.openxml.framework,3.3.0,https://www.nuget.org/packages/DocumentFormat.OpenXml.Framework/3.3.0,17245C964EEC15C0F218DB0EC30689B0145C0BDF72BB6ED045D3392A16A7AC32
+-,Yes,-,ExcelNumberFormat.dll,1.1.0.0,excelnumberformat,1.1.0,https://www.nuget.org/packages/ExcelNumberFormat/1.1.0,03CCC71A42833102EF54AE9ECF39D9D62C0491C17359AA37D1D2EF0EC7397D04
+-,Yes,-,Microsoft.Bcl.HashCode.dll,1.0.0.0,microsoft.bcl.hashcode,1.1.1,https://www.nuget.org/packages/Microsoft.Bcl.HashCode/1.1.1,76B1260CE747A317E9B514433B89A81B038411FCABDDC6F9C7DBABB0742D8B81
+-,Yes,-,RBush.dll,4.0.0.0,rbush.signed,4.0.0,https://www.nuget.org/packages/RBush.Signed/4.0.0,1BD688A5E886D4BC0785A943A82C7F77B8E28799E0749D9B27E75E989B39466C
+-,Yes,-,SixLabors.Fonts.dll,1.0.0.0,sixlabors.fonts,1.0.0,https://www.nuget.org/packages/SixLabors.Fonts/1.0.0,3D811D1C37A1F0E17F365F00603029EB53E240526537E2CD99FE4227AABF36AA
+-,Yes,-,System.Buffers.dll,4.0.3.0,system.buffers,4.5.1,https://www.nuget.org/packages/System.Buffers/4.5.1,ACCCCFBE45D9F08FFEED9916E37B33E98C65BE012CFFF6E7FA7B67210CE1FEFB
+-,Yes,-,System.Memory.dll,4.0.1.2,system.memory,4.5.5,https://www.nuget.org/packages/System.Memory/4.5.5,BF3FB84664F4097F1A8A9BC71A51DCF8CF1A905D4080A4D290DA1730866E856F
+-,Yes,-,System.Numerics.Vectors.dll,4.1.4.0,system.numerics.vectors,4.5.0,https://www.nuget.org/packages/System.Numerics.Vectors/4.5.0,1D3EF8698281E7CF7371D1554AFEF5872B39F96C26DA772210A33DA041BA1183
