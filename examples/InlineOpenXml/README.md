@@ -1,5 +1,7 @@
 # Inline3 1.1 · 기존 Excel 중간 라이브러리에 직접 넣기
 
+**기존 MassExcel을 수정하려면** [함수 9개 변경 전·후 비교 및 복사 코드](MIGRATION.md)를 먼저 확인하세요. [필드형 ZIP](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.1.0-inline.1/MassExcel-Field-1.1.zip)을 풀고 `.\Test-Field.ps1`로 시험합니다. 기존 상속 관계를 유지하며 [Field/MassExcel.cs](Field/MassExcel.cs)의 함수 본문을 옮기는 방법입니다. 아래의 기본 ZIP과 `Inline.sln`은 상속형을 시험합니다. 두 클래스를 한 프로젝트에 함께 넣지 않습니다.
+
 외부 참조는 **Open XML SDK 3.3.0 DLL 2개**다. 프로젝트에는 [After/ExcelMapWriter.cs](After/ExcelMapWriter.cs) 한 파일을 추가한다. 기존 EXE와 중간 라이브러리의 이름 및 공개 메서드를 유지하는 방식을 시험한다. 생성 과정에서는 Excel COM을 사용하지 않는다.
 
 [전용 ZIP](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.1.0-inline.1/ExcelMapLab-Inline3.zip) · [완성된 예제 파일](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.1.0-inline.1/Inline3-Examples.zip) · [사용법 및 제약](GUIDE.md) · [시험 결과](VERIFICATION.md)

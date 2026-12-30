@@ -2,7 +2,7 @@
 
 VS2017 C#에서 검사 데이터를 다이아몬드 맵으로 배치하고 **값·좌표·서식을 다시 확인한 뒤 XLSX로 저장**하는 공개 예제입니다. 기존 `CellText`, `CellBackColor` 호출을 유지하려면 **3번 직접 통합용 Inline3 1.1**부터 시작하세요.
 
-**[Inline3 1.1 다운로드][kit]** · [엑셀 예제 12개][samples] · [한글 사용 예제][guide] · [전체 함수 목록][api] · [시험 결과][tests]
+**[MassExcel 함수별 변경 전·후][migration]** · [필드형 ZIP][field] · [엑셀 예제 12개][samples] · [한글 사용 예제][guide] · [전체 함수 목록][api] · [시험 결과][tests]
 
 ![Diamond.xlsx의 맵 6개, 첫 번째 맵 중심부 25셀과 등급별 측정값 합계](docs/images/diamond.svg)
 
@@ -15,22 +15,27 @@ VS2017 C#에서 검사 데이터를 다이아몬드 맵으로 배치하고 **값
 | 권장 용도 | 기존 Excel 동작 비교 | 고수준 셀 API로 작성 | 대량 맵 저장과 최소 배포 |
 | 생성 방식 | 설치된 Excel 제어 | ClosedXML로 파일 생성 | Open XML로 파일 생성 |
 | Excel 설치·활성화 | 편집 가능한 Excel 필요 | 생성 시 불필요 | 생성 시 불필요 |
-| 외부 DLL 수 | 0개 | 12개 | **2개** |
+| 외부 DLL 수·합계 | 0개 · Office 제외 | 12개 · 9.79 MiB | **2개 · 6.51 MiB** |
 | 주요 조건 | 대화형 세션과 STA | EXE.config 버전 연결 확인 | SDK 3.3.0 두 파일 배포 |
-| 900개 저장·검증 시간 | 미측정¹ | 13.84초 | **4.88초** |
-| 최대 작업 메모리 | 미측정 | 152 MiB | 115 MiB |
-| 다운로드 | [1번 COM][com] | [2번 ClosedXML][closed] | [3번 직접 통합][kit] |
+| 900개 저장·검증 시간 | 미측정¹ | 21.72초 | **6.91초** |
+| 900개 XLSX 크기 | 미실행 | 1.98 MiB | 2.00 MiB |
+| 최대 작업 메모리 | 미측정 | 151 MiB | 115 MiB |
+| Excel 16.0 읽기 | 미확인 | 측정값 432,900개 일치 | 측정값 432,900개 일치 |
+| 비교용 RC2 다운로드 | [1번 COM][com] | [2번 ClosedXML][closed] | [3번 Open XML][open] |
 
 **DLL 수를 셀 때** 위 표는 외부 라이브러리만 집계했습니다. RC2 비교 예제에는 각 방식에 `MapLab.Core.dll`이 1개씩 추가됩니다. 최신 3번 Inline3는 공통 코드를 기존 중간 라이브러리에 직접 넣으므로 추가로 배포할 외부 DLL은 2개입니다. 2번의 12개에는 3번의 2개가 포함됩니다.
 
-¹ [같은 RC2 시험의 기록](docs/TESTS.md)입니다. 1번은 소량 시험 중 `0x800A03EC`와 라이선스 만료 메시지가 관측돼 900개 측정을 완료하지 못했습니다. 2·3번은 같은 PC에서 저장과 검증에 걸린 시간이며 입력 생성 시간은 제외했습니다. Excel에서 파일을 열거나 편집할 때는 사용자의 Office 상태가 영향을 줍니다.
+¹ [RC2 재시험과 기능별 호환성][compat] · [이전 측정 기록](docs/TESTS.md). 1번은 6개 시험 중 `0x800A03EC`와 라이선스 만료 메시지가 발생해 900개는 실행하지 않았습니다. 2·3번은 같은 PC에서 입력 구성과 Excel 열기를 제외하고 측정했습니다. PC와 데이터에 따라 시간과 용량은 달라집니다.
+
+**기존 MassExcel에 적용할 때** [공개 함수 9개와 추가 COM 사용처를 비교][migration]하세요. [필드형 3번][field]은 기존 상속 관계를 유지합니다. 이 예제의 900개 파일은 요약 시트가 없는 1.87 MiB이며, 저장 후 Excel에서 측정값 432,900개를 대조했습니다.
 
 ## 처음 실행하기
 
 | 하려는 작업 | 받을 파일 | 실행 방법 |
 |---|---|---|
 | 완성된 결과만 보기 | [엑셀 예제 ZIP][samples] | `Diamond.xlsx` → `900.xlsx` → `Template.xlsx`와 `Updated.xlsx` 비교 |
-| 기존 중간 DLL 교체 시험 | [Inline3 1.1 ZIP][kit] | 전체 압축 해제 → `Test.cmd` 또는 `Inline.sln` |
+| 기존 클래스에 함수별로 적용 | [필드형 ZIP][field] · [SHA256][fieldhash] | 전체 압축 해제 → PowerShell에서 `.\Test-Field.ps1` |
+| 상속형 중간 DLL 교체 시험 | [Inline3 1.1 ZIP][kit] | 전체 압축 해제 → `Test.cmd` 또는 `Inline.sln` |
 | 1·2·3번을 한 PC에서 비교 | [RC2 전체 키트][rc2] | `Run\Run.cmd` → 방식 **4** → 수량 **3**을 눌러 6개씩 생성 |
 
 개발 환경은 Windows, VS2017 15.9, .NET 데스크톱 개발 도구, [.NET Framework 4.8 Developer Pack](https://learn.microsoft.com/en-us/dotnet/framework/install/guide-for-developers)입니다. 실행은 .NET Framework 4.8 이상에서 시험했습니다. 전용 ZIP에는 필요한 외부 DLL이 있어 빌드 중 NuGet 다운로드가 필요 없습니다.
@@ -40,7 +45,10 @@ VS2017 C#에서 검사 데이터를 다이아몬드 맵으로 배치하고 **값
 전용 ZIP을 푼 폴더에서 PowerShell을 엽니다. 저장소 전체를 받았다면 `examples\InlineOpenXml`로 이동하세요. 원하는 시험 하나를 선택합니다.
 
 ```powershell
-# 기존 EXE를 다시 컴파일하지 않고 예제 DLL 교체 확인
+# 필드형 ZIP에서 기존 EXE와 교체한 함수 9개 확인
+.\Test-Field.ps1 -Maps 900
+
+# 상속형 예제 DLL 교체 확인
 .\Test.cmd
 
 # Excel 없이 7단계 기능과 900개 맵 저장 검사
@@ -58,13 +66,13 @@ VS2017 C#에서 검사 데이터를 다이아몬드 맵으로 배치하고 **값
 
 1. **중간 라이브러리**에 [ExcelMapWriter.cs](examples/InlineOpenXml/After/ExcelMapWriter.cs) 한 파일을 추가합니다.
 2. **참조**에 `DocumentFormat.OpenXml.dll`과 `DocumentFormat.OpenXml.Framework.dll`을 추가합니다. 로컬 복사를 켜고 호스트 EXE 옆에 두 파일이 배포됐는지 확인합니다.
-3. **기존 함수**는 [변경 전](examples/InlineOpenXml/Before/MassExcel.cs)과 [변경 후](examples/InlineOpenXml/After/MassExcel.cs)를 비교해 내부 구현을 연결합니다. [맵 그리기 루프](examples/InlineOpenXml/Caller/DrawMap.cs)는 동일하게 유지한 예제입니다.
+3. **기존 함수**는 [1:1 교체 가이드][migration]에서 변경 후 본문을 복사하세요. [필드형](examples/InlineOpenXml/Field/MassExcel.cs)과 [상속형](examples/InlineOpenXml/After/MassExcel.cs) 중 하나만 선택합니다. [맵 그리기 루프](examples/InlineOpenXml/Caller/DrawMap.cs)는 동일하게 유지한 예제입니다.
 
 실제 DLL의 공개 메서드, 서명과 버전은 원본에 맞춰야 합니다. 호출자가 `Range`, `Cells` 등에 직접 접근하는 곳은 따로 변경합니다. 기존 클래스에 필드로 추가하는 방법은 [최소 변경 가이드](examples/InlineOpenXml/README.md)에 있습니다.
 
 ### 복사해서 첫 파일 만들기
 
-`LegacyReport` 예제 프로젝트를 참조한 C# 코드입니다. `Begin(2)`는 값이 있는 셀 두 개에 모두 배경색이 있어야 한다는 뜻입니다.
+아래 코드는 필드형과 상속형 양쪽에서 사용합니다. `Begin(2)`는 값이 있는 셀 두 개에 모두 배경색이 있어야 한다는 뜻입니다.
 
 ```csharp
 var excel = new LegacyReport.MassExcel();
@@ -72,17 +80,20 @@ excel.Begin(2);
 
 excel.CellText(1, 1, "00017");
 excel.CellBackColor(1, 1, System.Drawing.Color.LightBlue);
-excel.CellNumber(2, 1, -0.125m);
+excel.CellText(2, 1, -0.125m);
 excel.SetFormat(2, 1, "0.000");
 excel.CellBackColor(2, 1, System.Drawing.Color.LightGreen);
 
-excel.SaveAs(System.IO.Path.GetFullPath("inspection.xlsx"));
-System.Console.WriteLine(excel.SavedPath);
+string path = System.IO.Path.GetFullPath("inspection.xlsx");
+excel.SaveAs(path);
+System.Console.WriteLine(path);
 ```
 
 같은 이름의 파일은 보존합니다. 경로 오류가 발생하면 `Begin`을 다시 호출하지 않고 새 경로로 `SaveAs`를 재시도할 수 있습니다. 저장이 끝나면 필요할 때 `ShowExcel()`로 엽니다.
 
 ## 주요 함수
+
+아래 목록은 Inline3 작성기 기준입니다. 필드형 예제는 기존 9개 메서드를 공개합니다. 그 밖의 기능은 [기존 함수 안에서 `map`으로 호출][migration]합니다.
 
 | 목적 | 대표 함수·속성 |
 |---|---|
@@ -138,3 +149,8 @@ System.Console.WriteLine(excel.SavedPath);
 [rc2]: https://github.com/piwpiw/ExcelMapLab/releases/download/v1.0.0-rc.2/ExcelMapLab-Full.zip
 [com]: https://github.com/piwpiw/ExcelMapLab/releases/download/v1.0.0-rc.2/ExcelMapLab-1-COM.zip
 [closed]: https://github.com/piwpiw/ExcelMapLab/releases/download/v1.0.0-rc.2/ExcelMapLab-2-ClosedXML.zip
+[open]: https://github.com/piwpiw/ExcelMapLab/releases/download/v1.0.0-rc.2/ExcelMapLab-3-OpenXML.zip
+[field]: https://github.com/piwpiw/ExcelMapLab/releases/download/v1.1.0-inline.1/MassExcel-Field-1.1.zip
+[fieldhash]: https://github.com/piwpiw/ExcelMapLab/releases/download/v1.1.0-inline.1/MassExcel-Field-1.1-SHA256.txt
+[migration]: examples/InlineOpenXml/MIGRATION.md
+[compat]: examples/InlineOpenXml/COMPATIBILITY.md

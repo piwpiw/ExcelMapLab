@@ -45,11 +45,29 @@ if '--check' in sys.argv:
         raise ValueError('ExcelMapWriter.cs is stale')
 else:
     target.write_bytes(data)
-if '--zip' in sys.argv:
+field = '--field' in sys.argv
+if field or '--zip' in sys.argv:
+    # 문서의 교체 코드는 실제 빌드한 메서드와 같아야 한다.
+    import re
+    guide = (demo / 'MIGRATION.md').read_text('utf-8')
+    pairs = re.findall(r'\*\*변경 (전|후)\*\*\s+```csharp\n(.*?)\n```', guide, re.S)
+    if [label for label, _ in pairs] != ['전', '후'] * 9:
+        raise ValueError('Expected 9 before/after pairs')
+    for label, folder in [('전', 'Before'), ('후', 'Field')]:
+        src = (demo / folder / 'MassExcel.cs').read_text('utf-8-sig')
+        blocks = [block for side, block in pairs if side == label]
+        if re.findall(r'^        (public void .+)$', src, re.M) != [b.splitlines()[0] for b in blocks]:
+            raise ValueError(folder + ' method list changed')
+        for block in blocks:
+            if '\n'.join('        ' + line if line else '' for line in block.splitlines()) not in src:
+                raise ValueError('MIGRATION.md code drift: ' + block.splitlines()[0])
+    print('PASS 9 before/after method pairs')
+if '--zip' in sys.argv or field:
     files = ['README.md', 'GUIDE.md', 'VERIFICATION.md', 'Inline.sln', 'Test.cmd', 'Test-All.ps1', 'Before/MassExcel.cs',
              'After/MassExcel.cs', 'After/ExcelMapWriter.cs', 'After/MassExcel.csproj',
              'Caller/DrawMap.cs', 'Caller/MapHost.csproj']
-    archive = out / 'ExcelMapLab-Inline3.zip'
+    files.extend(['MIGRATION.md', 'COMPATIBILITY.md', 'Field/MassExcel.cs', 'Field/Check.cs', 'Test-Field.ps1'])
+    archive = out / ('MassExcel-Field-1.1.zip' if field else 'ExcelMapLab-Inline3.zip')
     with ZipFile(archive, 'w', compression=ZIP_DEFLATED) as z:
         for file in files:
             z.write(demo / file, file)
@@ -63,5 +81,6 @@ if '--zip' in sys.argv:
                 raise ValueError(name)
             z.writestr('lib/' + name, b)
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
-    (out / 'Inline3-SHA256.txt').write_text(digest + '  ' + archive.name + '\n', encoding='ascii')
+    checksum = 'MassExcel-Field-1.1-SHA256.txt' if field else 'Inline3-SHA256.txt'
+    (out / checksum).write_text(digest + '  ' + archive.name + '\n', encoding='ascii')
     print(archive, digest)
