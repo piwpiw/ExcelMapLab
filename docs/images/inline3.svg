@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="218" viewBox="0 0 1080 218" font-family="Segoe UI, Malgun Gothic, Apple SD Gothic Neo, sans-serif"><title>3번 직접 통합 · 기존 호출 흐름과 파일 확정 순서</title>
+<rect x="1" y="1" width="1078" height="216" rx="18" fill="#F5F8FA" stroke="#D2E0E7"/>
+<rect x="19" y="19" width="240" height="180" rx="12" fill="#FFFFFF" stroke="#D2E0E7"/>
+<text x="36" y="55" fill="#006E68" font-size="20" font-weight="700" text-anchor="start">01</text>
+<text x="36" y="95" fill="#102C42" font-size="23" font-weight="700" text-anchor="start">기존 업무 EXE</text>
+<text x="36" y="136" fill="#435F71" font-size="17" font-weight="500" text-anchor="start">맵 좌표와 측정값</text>
+<text x="36" y="168" fill="#435F71" font-size="17" font-weight="500" text-anchor="start">CellText · CellBackColor</text>
+<path d="M264 109h16m-7-7 7 7-7 7" stroke="#006E68" stroke-width="3" fill="none"/>
+<rect x="286" y="19" width="240" height="180" rx="12" fill="#102C42" stroke="#D2E0E7"/>
+<text x="303" y="55" fill="#86E5D2" font-size="20" font-weight="700" text-anchor="start">02</text>
+<text x="303" y="95" fill="white" font-size="23" font-weight="700" text-anchor="start">기존 중간 DLL</text>
+<text x="303" y="136" fill="#D5EBF7" font-size="17" font-weight="500" text-anchor="start">ExcelMapWriter.cs 추가</text>
+<text x="303" y="168" fill="#D5EBF7" font-size="17" font-weight="500" text-anchor="start">Open XML DLL 2개 참조</text>
+<path d="M531 109h16m-7-7 7 7-7 7" stroke="#006E68" stroke-width="3" fill="none"/>
+<rect x="553" y="19" width="240" height="180" rx="12" fill="#FFFFFF" stroke="#D2E0E7"/>
+<text x="570" y="55" fill="#006E68" font-size="20" font-weight="700" text-anchor="start">03</text>
+<text x="570" y="95" fill="#102C42" font-size="23" font-weight="700" text-anchor="start">임시 XLSX 저장</text>
+<text x="570" y="136" fill="#435F71" font-size="17" font-weight="500" text-anchor="start">값 · 좌표 · 서식 대조</text>
+<text x="570" y="168" fill="#435F71" font-size="17" font-weight="500" text-anchor="start">실패 시 입력 유지</text>
+<path d="M798 109h16m-7-7 7 7-7 7" stroke="#006E68" stroke-width="3" fill="none"/>
+<rect x="820" y="19" width="240" height="180" rx="12" fill="#FFFFFF" stroke="#D2E0E7"/>
+<text x="837" y="55" fill="#006E68" font-size="20" font-weight="700" text-anchor="start">04</text>
+<text x="837" y="95" fill="#102C42" font-size="23" font-weight="700" text-anchor="start">최종 파일 확정</text>
+<text x="837" y="136" fill="#435F71" font-size="17" font-weight="500" text-anchor="start">기존 파일 보존</text>
+<text x="837" y="168" fill="#435F71" font-size="17" font-weight="500" text-anchor="start">필요할 때만 Excel 열기</text>
+</svg>
