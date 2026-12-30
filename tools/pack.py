@@ -58,7 +58,7 @@ if (console / 'MapLab.Core.dll').read_bytes() != (host / 'MapLab.Core.dll').read
     raise ValueError('Rebuild both projects.')
 common = {p.as_posix(): p for p in files if p.parts[0] in ('Notices', 'LICENSE')}
 kit = {'Source/' + p.as_posix(): p for p in files}
-kit['README.md'] = Path('README.md')
+kit['README.md'] = Path('docs/KIT.md')
 kit.update({'Run/' + k: p for k, p in common.items()})
 for filename in ['Run.cmd', 'MapLab.exe', 'MapLab.exe.config', 'MapLab.Core.dll', *libs]:
     kit['Run/' + filename] = console / filename

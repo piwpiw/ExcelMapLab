@@ -53,3 +53,7 @@ artifacts\ExcelProbe.exe "%RESULTS%\2-ClosedXml-900.xlsx" "%RESULTS%\3-OpenXml-9
 ~~~
 
 배포 ZIP은 검토된 Git 커밋의 깨끗한 작업 폴더에서 Release 빌드 및 Test.cmd 통과 후 `python tools/pack.py`로 만든다. 외부 DLL 해시를 확인하고, 각 통합용 ZIP을 임시 위치에 풀어 독립 프로세스로 저장한 후 artifacts/release에 ZIP과 SHA256SUMS.txt를 기록한다. 빌드 환경에 따라 파일 해시가 달라질 수 있다. 배포본 확인에는 해당 릴리스의 SHA256SUMS.txt를 사용한다.
+
+## 공개 다운로드 확인
+
+공개 소스 커밋 e3343cc의 ZIP을 인증 없이 받아 공백이 포함된 새 폴더에서 시험했다. VS2017에 포함된 MSBuild로 프로젝트 4개를 빌드했다. Test.cmd, 27개 오류 검사, Windows PowerShell 5.1 복구 검사 14개, Run.cmd 메뉴 시험 및 2·3번 각 900개 저장과 재검증을 통과했다. 시험 PC의 VS2017 IDE 평가 기간이 끝나 devenv를 이용한 빌드와 F5는 미확인이다. Excel COM 활성화 문제와는 별개다.
