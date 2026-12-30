@@ -8,6 +8,12 @@ VS2017 C#에서 다이아몬드 형태의 검사 맵을 한 줄에 3개씩 그�
 
 **2번 연동 주의** 외부 DLL 12개를 복사해도 호스트 EXE.config의 버전 연결이 빠지면 0x80131040이 발생할 수 있습니다. [설정과 진단 방법](docs/INTEGRATION.md)을 확인하세요. 3번은 이 예제의 독립 실행 시험에서 설정 파일 없이 통과했습니다.
 
+## 기존 COM 중간 라이브러리를 최소 수정할 때
+
+[3번 소스 직접 통합 ZIP](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.0.0-inline.1/ExcelMapLab-Inline3.zip) · [교체 전후 비교와 시험](examples/InlineOpenXml/README.md)
+
+기존 라이브러리 소스가 있다면 ExcelMapWriter.cs 한 파일과 Open XML 외부 DLL 두 개를 사용해 중간 라이브러리 안에서 직접 빌드할 수 있습니다. 이 별도 예제에는 MapLab.Core.dll이 필요 없습니다. 기존 호출자 호환성 시험은 가상의 예제 DLL을 대상으로 합니다. 아래 RC2 키트는 공통 DLL을 참조하는 기존 방식입니다.
+
 ## 처음 실행하기
 
 - **실행만 할 때** Windows + .NET Framework 4.8 이상에서 전체 키트를 풀고 `Run\Run.cmd`를 실행합니다. 방식 **3** → 수량 **3**을 누르면 맵 6개가 두 줄에 저장됩니다. 기본 결과와 로그는 `%LOCALAPPDATA%\MapLab`에 있습니다.

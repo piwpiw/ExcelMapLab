@@ -19,6 +19,7 @@
   <Import Project="..\..\CoreReferences.props" />
   <ItemGroup>
     <Compile Include="AssemblyInfo.cs"/>
+    <Compile Include="CheckedFile.cs"/>
     <Compile Include="ClosedEngine.cs"/>
     <Compile Include="ComDiagnosis.cs"/>
     <Compile Include="ComEngine.cs"/>

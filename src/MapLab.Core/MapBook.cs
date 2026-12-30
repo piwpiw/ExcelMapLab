@@ -6,10 +6,6 @@ using System.Xml;
 
 namespace MapLab
 {
-    public enum Engine
-    {
-        ExcelCom = 1, ClosedXml = 2, OpenXml = 3
-    }
     public enum Line
     {
         None, Thin, Medium, Thick, Dashed, Double
