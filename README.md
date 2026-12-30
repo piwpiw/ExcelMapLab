@@ -2,17 +2,19 @@
 
 VS2017 C#에서 다이아몬드 형태의 검사 맵을 한 줄에 3개씩 그리고 .xlsx로 저장하는 공개 예제입니다. 같은 합성 데이터를 세 방식으로 출력합니다. 각 파일을 임시 경로에 쓰고 값·좌표·서식·병합을 다시 읽어 대조한 후에만 최종 이름을 붙입니다. 기존 파일은 덮어쓰지 않습니다.
 
+## 최신 버전 · Inline3 1.1
+
+**[3번 직접 통합용 ZIP](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.1.0-inline.1/ExcelMapLab-Inline3.zip)** · [완성된 XLSX 예제 ZIP](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.1.0-inline.1/Inline3-Examples.zip) · [한글 코드 예제](examples/InlineOpenXml/GUIDE.md) · [검증 기록](examples/InlineOpenXml/VERIFICATION.md)
+
+기존 중간 라이브러리에 C# 파일 하나와 Open XML DLL 두 개만 추가하는 방식입니다. 저장 재시도, 서식·외곽선, 시트 관리, 상태·취소, 맵과 범례, 인쇄·수식, 템플릿과 차트 등 7단계를 포함합니다. 압축을 풀고 Inline.sln 또는 Test.cmd부터 실행합니다. 전체 검사는 해당 폴더의 PowerShell에서 ./Test-All.ps1 -Full로 진행합니다. 기존 세 방식 비교 솔루션과 빌드 진입점이 다릅니다.
+
+## 기존 RC2 · 세 가지 생성 방식 비교
+
 [소스 ZIP](https://github.com/piwpiw/ExcelMapLab/archive/refs/heads/main.zip) · [전체 실행 키트](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.0.0-rc.2/ExcelMapLab-Full.zip) · [1번 COM 시험용](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.0.0-rc.2/ExcelMapLab-1-COM.zip) · [2번 통합용](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.0.0-rc.2/ExcelMapLab-2-ClosedXML.zip) · [3번 통합용](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.0.0-rc.2/ExcelMapLab-3-OpenXML.zip) · [SHA256](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.0.0-rc.2/SHA256SUMS.txt)
 
 [폐쇄망 반입 안내](docs/OFFLINE.txt) · [DLL·EXE·XLSX 제외 소스](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.0.0-rc.2/ExcelMapLab-SourceOnly.zip) · [방식별 외부 DLL과 SHA256](docs/Dependencies.csv)
 
 **2번 연동 주의** 외부 DLL 12개를 복사해도 호스트 EXE.config의 버전 연결이 빠지면 0x80131040이 발생할 수 있습니다. [설정과 진단 방법](docs/INTEGRATION.md)을 확인하세요. 3번은 이 예제의 독립 실행 시험에서 설정 파일 없이 통과했습니다.
-
-## 기존 COM 중간 라이브러리를 최소 수정할 때
-
-[3번 소스 직접 통합 ZIP](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.0.0-inline.1/ExcelMapLab-Inline3.zip) · [교체 전후 비교와 시험](examples/InlineOpenXml/README.md)
-
-기존 라이브러리 소스가 있다면 ExcelMapWriter.cs 한 파일과 Open XML 외부 DLL 두 개를 사용해 중간 라이브러리 안에서 직접 빌드할 수 있습니다. 이 별도 예제에는 MapLab.Core.dll이 필요 없습니다. 기존 호출자 호환성 시험은 가상의 예제 DLL을 대상으로 합니다. 아래 RC2 키트는 공통 DLL을 참조하는 기존 방식입니다.
 
 ## 처음 실행하기
 
