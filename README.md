@@ -1,6 +1,19 @@
 # ExcelMapLab
 
-VS2017 C#에서 검사 데이터를 다이아몬드 맵으로 배치하고 **값·좌표·서식을 다시 확인한 뒤 XLSX로 저장**하는 공개 예제입니다. 기존 `CellText`, `CellBackColor` 호출을 유지하려면 **3번 직접 통합용 Inline3 1.1**부터 시작하세요.
+VS2017 C#에서 검사 데이터를 다이아몬드 맵으로 배치하고 **값·좌표·서식을 다시 확인한 뒤 XLSX로 저장**하는 공개 예제입니다.
+
+## VS2017 · .NET Framework 4.6.2
+
+**[3번 적용 순서와 전체 소스](examples/GridMap462/README.md)** · [화면 코드](examples/GridMap462/GridMapPanel.cs) · [MassExcell.cs](examples/GridMap462/3-OpenXML/MassExcell/MassExcell.cs) · [ExcelMapWriter.cs](examples/GridMap462/3-OpenXML/MassExcell/ExcelMapWriter.cs)
+
+| 필요한 자료 | 소스 전용 다운로드 | 구성 |
+|---|---|---|
+| 기존 WinForms 화면에 적용 | **[3번 Open XML SDK](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.2.0-grid462-src/GridMap462-3-Source.zip)** | 기존 중간 프로젝트에 C# 소스 추가, SDK 3.3.0 두 파일 직접 참조 |
+| 같은 입력으로 비교 | [1·2·3번 전체](https://github.com/piwpiw/ExcelMapLab/releases/download/v1.2.0-grid462-src/GridMap462-All-Source.zip) | COM, ClosedXML, Open XML SDK 솔루션과 공통 합성 데이터 |
+
+두 ZIP에는 EXE, DLL, 실행 스크립트가 없습니다. 필요한 패키지는 승인된 경로에서 별도로 복원합니다. [릴리스와 SHA-256](https://github.com/piwpiw/ExcelMapLab/releases/tag/v1.2.0-grid462-src)에서 위 파일명을 확인하세요. 저장소 전체 ZIP에는 이전 버전 파일도 들어 있습니다.
+
+## 기존 .NET Framework 4.8 자료 · Inline3 1.1 및 RC2
 
 **[MassExcel 함수별 변경 전·후][migration]** · [필드형 ZIP][field] · [엑셀 예제 12개][samples] · [한글 사용 예제][guide] · [전체 함수 목록][api] · [시험 결과][tests]
 
@@ -8,7 +21,7 @@ VS2017 C#에서 검사 데이터를 다이아몬드 맵으로 배치하고 **값
 
 [Diamond.xlsx 열기](samples/Inline3-Diamond.xlsx) · 합성 데이터 2,886개의 실제 값과 배경색을 시각화했습니다. 파일의 `Map` 탭에서 전체 배치를, `등급 요약` 탭에서 개수와 차트를 확인할 수 있습니다.
 
-## 1·2·3번 비교
+## 1·2·3번 비교 · 기존 4.8 시험 결과
 
 | 선택 기준 | 1번 · Excel COM | 2번 · ClosedXML | 3번 · Open XML SDK |
 |---|---|---|---|
@@ -29,7 +42,7 @@ VS2017 C#에서 검사 데이터를 다이아몬드 맵으로 배치하고 **값
 
 **기존 MassExcel에 적용할 때** [공개 함수 9개와 추가 COM 사용처를 비교][migration]하세요. [필드형 3번][field]은 기존 상속 관계를 유지합니다. 이 예제의 900개 파일은 요약 시트가 없는 1.87 MiB이며, 저장 후 Excel에서 측정값 432,900개를 대조했습니다.
 
-## 처음 실행하기
+## 기존 4.8 예제 실행하기
 
 | 하려는 작업 | 받을 파일 | 실행 방법 |
 |---|---|---|
