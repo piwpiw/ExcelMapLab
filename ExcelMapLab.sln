@@ -1,0 +1,36 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MapLab", "src\MapLab.Console\MapLab.csproj", "{87AEC0F1-C735-4B02-B852-131AF5DE151F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MapLab.Core", "src\MapLab.Core\MapLab.Core.csproj", "{746597F3-99F1-42FA-95D2-260CF2806F6A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ExistingHost", "examples\ExistingHost\ExistingHost.csproj", "{56E51CAC-4040-49B1-8893-2ED44C857FE4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MapLab.Tests", "tests\MapLab.Tests.csproj", "{8B464D62-6964-4E68-A182-82C977BBCABC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{746597F3-99F1-42FA-95D2-260CF2806F6A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{746597F3-99F1-42FA-95D2-260CF2806F6A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{746597F3-99F1-42FA-95D2-260CF2806F6A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{746597F3-99F1-42FA-95D2-260CF2806F6A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{87AEC0F1-C735-4B02-B852-131AF5DE151F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{87AEC0F1-C735-4B02-B852-131AF5DE151F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{87AEC0F1-C735-4B02-B852-131AF5DE151F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{87AEC0F1-C735-4B02-B852-131AF5DE151F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{56E51CAC-4040-49B1-8893-2ED44C857FE4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{56E51CAC-4040-49B1-8893-2ED44C857FE4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{56E51CAC-4040-49B1-8893-2ED44C857FE4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{56E51CAC-4040-49B1-8893-2ED44C857FE4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8B464D62-6964-4E68-A182-82C977BBCABC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8B464D62-6964-4E68-A182-82C977BBCABC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8B464D62-6964-4E68-A182-82C977BBCABC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8B464D62-6964-4E68-A182-82C977BBCABC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

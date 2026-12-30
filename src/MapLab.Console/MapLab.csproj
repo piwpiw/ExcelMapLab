@@ -1,0 +1,32 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <ProjectGuid>{87AEC0F1-C735-4B02-B852-131AF5DE151F}</ProjectGuid>
+    <Configuration Condition="'$(Configuration)'==''">Debug</Configuration>
+    <Platform Condition="'$(Platform)'==''">AnyCPU</Platform>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>MapLab</AssemblyName>
+    <RootNamespace>MapLab</RootNamespace>
+    <PlatformTarget>x86</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <Optimize Condition="'$(Configuration)'=='Release'">true</Optimize>
+    <DebugSymbols Condition="'$(Configuration)'=='Debug'">true</DebugSymbols>
+    <Deterministic>true</Deterministic>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <Import Project="..\..\CoreReferences.props" />
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\MapLab.Core\MapLab.Core.csproj">
+      <Project>{746597F3-99F1-42FA-95D2-260CF2806F6A}</Project>
+      <Name>MapLab.Core</Name>
+      <SkipGetTargetFrameworkProperties>true</SkipGetTargetFrameworkProperties>
+    </ProjectReference>
+    <Compile Include="FaultTests.cs"/>
+    <Compile Include="Fixture.cs"/>
+    <Compile Include="Program.cs"/>
+    <None Include="..\..\Run.cmd"><Link>Run.cmd</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

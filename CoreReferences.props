@@ -1,0 +1,27 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Reference Include="System"/>
+    <Reference Include="System.Core"/>
+    <Reference Include="System.Xml"/>
+    <Reference Include="System.Xml.Linq"/>
+    <Reference Include="WindowsBase"/>
+
+    <Reference Include="ClosedXML"><HintPath>$(MSBuildThisFileDirectory)lib\ClosedXML.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="ClosedXML.Parser"><HintPath>$(MSBuildThisFileDirectory)lib\ClosedXML.Parser.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="DocumentFormat.OpenXml"><HintPath>$(MSBuildThisFileDirectory)lib\DocumentFormat.OpenXml.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="DocumentFormat.OpenXml.Framework"><HintPath>$(MSBuildThisFileDirectory)lib\DocumentFormat.OpenXml.Framework.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="ExcelNumberFormat"><HintPath>$(MSBuildThisFileDirectory)lib\ExcelNumberFormat.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="Microsoft.Bcl.HashCode"><HintPath>$(MSBuildThisFileDirectory)lib\Microsoft.Bcl.HashCode.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="RBush"><HintPath>$(MSBuildThisFileDirectory)lib\RBush.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="SixLabors.Fonts"><HintPath>$(MSBuildThisFileDirectory)lib\SixLabors.Fonts.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="System.Buffers"><HintPath>$(MSBuildThisFileDirectory)lib\System.Buffers.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="System.Memory"><HintPath>$(MSBuildThisFileDirectory)lib\System.Memory.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="System.Numerics.Vectors"><HintPath>$(MSBuildThisFileDirectory)lib\System.Numerics.Vectors.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe"><HintPath>$(MSBuildThisFileDirectory)lib\System.Runtime.CompilerServices.Unsafe.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="System.Drawing"/>
+    <Reference Include="System.Data"/>
+    <Reference Include="System.IO.Compression"/>
+    <Reference Include="System.IO.Compression.FileSystem"/>
+    <Reference Include="Microsoft.CSharp"/>
+    <Reference Include="netstandard"><HintPath>$(MSBuildProgramFiles32)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\Facades\netstandard.dll</HintPath><Private>False</Private></Reference>
+  </ItemGroup></Project>

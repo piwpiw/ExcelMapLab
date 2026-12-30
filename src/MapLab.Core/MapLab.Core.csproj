@@ -1,0 +1,35 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <ProjectGuid>{746597F3-99F1-42FA-95D2-260CF2806F6A}</ProjectGuid>
+    <Configuration Condition="'$(Configuration)'==''">Debug</Configuration>
+    <Platform Condition="'$(Platform)'==''">AnyCPU</Platform>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <OutputType>Library</OutputType>
+    <AssemblyName>MapLab.Core</AssemblyName>
+    <RootNamespace>MapLab</RootNamespace>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <Optimize Condition="'$(Configuration)'=='Release'">true</Optimize>
+    <DebugSymbols Condition="'$(Configuration)'=='Debug'">true</DebugSymbols>
+    <Deterministic>true</Deterministic>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <Import Project="..\..\CoreReferences.props" />
+  <ItemGroup>
+    <Compile Include="AssemblyInfo.cs"/>
+    <Compile Include="ClosedEngine.cs"/>
+    <Compile Include="ComDiagnosis.cs"/>
+    <Compile Include="ComEngine.cs"/>
+    <Compile Include="Delivery.cs"/>
+    <Compile Include="Export.cs"/>
+    <Compile Include="Kit.cs"/>
+    <Compile Include="MapBook.cs"/>
+    <Compile Include="OpenXmlEngine.cs"/>
+    <Compile Include="RangeGuard.cs"/>
+    <Compile Include="Readback.cs"/>
+    <None Include="..\..\Notices\*"><Link>Notices\%(Filename)%(Extension)</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
